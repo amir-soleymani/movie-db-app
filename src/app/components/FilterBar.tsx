@@ -32,7 +32,7 @@ export default function FilterBar() {
             className="px-4 py-3 rounded-xl bg-white dark:bg-night-800 border border-imdb-500 dark:border-night-600 text-black dark:text-gray-100
                      focus:outline-none focus:ring-2 focus:ring-imdb-500 focus:border-imdb-500"
           >
-            {[0, 2, 4, 6, 8].map((r) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((r) => (
               <option key={r} value={r}>
                 {r}+
               </option>
