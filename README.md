@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FilmVault
 
-## Getting Started
+A movie browsing app built with Next.js, React and TypeScript. It uses live data from [The Movie Database (TMDB)](https://www.themoviedb.org/), Google sign-in, and a PostgreSQL database for saved favorites.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Browse popular and top-rated movies, with a "Load More" button
+- Filter by release year and minimum rating
+- Search for a movie by title
+- Movie page with details, cast, trailer and similar movies
+- Sign in with Google and save movies to a favorites page
+- Light and dark mode, and a responsive layout
+
+## Technology
+
+| Part | Tools |
+| --- | --- |
+| Front end | Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS |
+| Back end | Next.js API routes |
+| Sign-in | NextAuth with Google |
+| Database | PostgreSQL with Prisma |
+| Movie data | TMDB API |
+
+## Run it locally
+
+You need Node.js, a PostgreSQL database, a TMDB API key and a Google OAuth client.
+
+1. Install the packages:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file in the project folder:
+
+   ```bash
+   DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/filmvault"
+   NEXT_PUBLIC_TMDB_API_KEY="your TMDB key"
+   TMDB_API_KEY="your TMDB key"
+   GOOGLE_CLIENT_ID="your Google client ID"
+   GOOGLE_CLIENT_SECRET="your Google client secret"
+   NEXTAUTH_URL="http://localhost:3000"
+   NEXTAUTH_SECRET="a long random string"
+   ```
+
+   In the Google client settings, add `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI.
+
+3. Create the database tables and start the app:
+
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000).
+
+## Project structure
+
+```
+prisma/schema.prisma      Database tables
+src/app/page.tsx          Home page
+src/app/movie/[id]/       Movie page
+src/app/search/           Search results
+src/app/favorite/         Favorites page
+src/app/api/              Sign-in and favorites API
+src/app/components/       Shared components
+src/lib/                  Database and sign-in setup
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Known limitations
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Favorites can be added but not removed yet.
+- The heart on a movie card does not stay filled after a page reload, although the movie is saved.
+- There are no automated tests yet.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
